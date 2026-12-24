@@ -1,0 +1,56 @@
+{
+  "name": "ai-hiring-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open source applicant tracking system (ATS) with AI resume screening that must quote its evidence, plus interview scheduling.",
+  "keywords": [
+    "ats",
+    "applicant-tracking-system",
+    "recruitment",
+    "hiring",
+    "resume-screening",
+    "interview-scheduling",
+    "careers-page",
+    "self-hosted"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/Mukkandi-Sridhar/ai-hiring-platform#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mukkandi-Sridhar/ai-hiring-platform.git"
+  },
+  "bugs": "https://github.com/Mukkandi-Sridhar/ai-hiring-platform/issues",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "oxlint --deny-warnings",
+    "test": "node --test tests/*.test.js",
+    "check": "npm run lint && npm test && npm run build",
+    "admin:create": "node --env-file-if-exists=.env.local scripts/create-admin.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "@vercel/functions": "^4.0.8",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.25.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "oxlint": "^1.99.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

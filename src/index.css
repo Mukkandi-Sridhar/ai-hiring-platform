@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+
+:root {
+  color-scheme: light dark;
+  --bg: #f7f8f7;
+  --surface: #ffffff;
+  --sunken: #eef1ef;
+  --line: #dde2df;
+  --ink: #151b18;
+  --muted: #59645e;
+  --accent: #17614a;
+  --accent-strong: #0f4a38;
+  --accent-soft: #e2efe9;
+  --on-accent: #ffffff;
+  --warn: #8a5300;
+  --warn-soft: #fcf0d9;
+  --bad: #b3261e;
+  --bad-soft: #fcebe9;
+  --shadow: 0 1px 2px rgb(21 27 24 / .05), 0 12px 32px -12px rgb(21 27 24 / .18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101412;
+    --surface: #181d1a;
+    --sunken: #212824;
+    --line: #2e3632;
+    --ink: #edf1ee;
+    --muted: #9caaa2;
+    --accent: #6fc4a3;
+    --accent-strong: #8ad6b8;
+    --accent-soft: #1d3a2f;
+    --on-accent: #0b1f17;
+    --warn: #eab65c;
+    --warn-soft: #3a2c10;
+    --bad: #f2938b;
+    --bad-soft: #431e1b;
+    --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 16px 40px -12px rgb(0 0 0 / .6);
+  }
+}
+
+@theme inline {
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --shadow-pop: var(--shadow);
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  body { background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -.018em; line-height: 1.2; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, select, [role="button"], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  ::selection { background: var(--accent-soft); }
+  dialog { color: inherit; }
+  dialog::backdrop { background: rgb(10 15 12 / .45); }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border bg-surface px-3 py-2 text-ink transition-colors placeholder:text-muted/70 hover:border-muted/50;
+  }
+  .input[aria-invalid="true"] { border-color: var(--bad); }
+  .tabs { scrollbar-width: none; }
+  .skeleton { @apply rounded-lg bg-sunken; animation: pulse 1.4s ease-in-out infinite; }
+}
+
+dialog[open] { animation: rise .18s ease-out; }
+dialog[open].drawer { animation: slide .2s ease-out; }
+dialog[open]::backdrop { animation: fade .18s ease-out; }
+.enter { animation: rise .22s ease-out; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes slide { from { transform: translateX(40px); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pulse { 50% { opacity: .5; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
